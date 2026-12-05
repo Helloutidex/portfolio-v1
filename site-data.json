@@ -509,32 +509,7 @@
       "tight": false,
       "tile": false,
       "brief": "",
-      "items": [
-        {
-          "type": "image",
-          "src": "assets/uploads/mw9rddzx-0.gif"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mw9re2vs-1.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mw9re6cb-2.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mwafzswd-0.png"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mwag00va-1.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mwag02l5-2.jpg"
-        }
-      ]
+      "items": []
     },
     {
       "id": "cat-logo",
@@ -561,5 +536,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-05T21:52:58.913Z"
+  "updatedAt": "2026-12-05T21:57:07.544Z"
 }
