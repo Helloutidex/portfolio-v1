@@ -60,7 +60,7 @@
     },
     "social": {
       "label": "Selected collaborators",
-      "count": "01 — 05",
+      "count": "01 — 07",
       "items": [
         {
           "name": "Afkit",
@@ -87,17 +87,13 @@
           "logo": "assets/uploads/mxaxl502-2.webp"
         },
         {
-          "name": "Black exhale",
-          "logo": "assets/uploads/mxaxl7ur-3.webp"
-        },
-        {
-          "name": "Ferricool studios",
-          "logo": "assets/uploads/mxaxladk-4.png"
+          "name": "dropp",
+          "logo": "assets/uploads/mxay4mfm-0.png"
         }
       ]
     },
     "proof": {
-      "label": "Social proof",
+      "label": "MY JOURNEY IN NUMBERS.",
       "heading": "",
       "stats": [
         {
@@ -686,5 +682,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-05T21:35:17.826Z"
+  "updatedAt": "2026-12-05T21:50:14.368Z"
 }
