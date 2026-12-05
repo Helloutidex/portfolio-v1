@@ -153,18 +153,28 @@
       "rows": [
         {
           "tag": "01 / Now",
-          "role": "Experience designer",
-          "meta": "Identity · Digital · AI"
+          "role": "Creative designer — TheGuardian",
+          "meta": "Brand Design · Marketing · Digital Campaigns"
         },
         {
-          "tag": "02 / Practice",
-          "role": "Creative designer",
-          "meta": "Strategy · Art direction"
+          "tag": "02 / Independent Practice",
+          "role": "Brand Experience Designer",
+          "meta": "Brand Identity · Digital Design · Editorial"
         },
         {
           "tag": "03 / Community",
-          "role": "Brand lead",
-          "meta": "People · Events"
+          "role": "Core Member Design Volunteer — AWS Community Day West Africa, Lagos",
+          "meta": "Visual Communication · Collaboration · Events"
+        },
+        {
+          "tag": "04 / Project Collabotation",
+          "role": "Black Exhale Summit",
+          "meta": "Creative Concepts · Event Design · Visual Storytelling"
+        },
+        {
+          "tag": "05 / Continuous Practice",
+          "role": "Generative Design & AI Exploration",
+          "meta": "AI Workflows · Creative Automation · Experimentation"
         }
       ]
     },
@@ -537,5 +547,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-05T22:04:07.598Z"
+  "updatedAt": "2026-12-05T22:36:43.607Z"
 }
