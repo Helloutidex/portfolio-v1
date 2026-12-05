@@ -427,7 +427,7 @@
       "id": "cat-case",
       "title": "Case study",
       "layout": "cases",
-      "image": "https://images.unsplash.com/photo-1518005020951-eccb494ad742",
+      "image": "",
       "intro": "Selected projects, told from the brief to the result.",
       "bg": "",
       "tight": true,
@@ -437,7 +437,7 @@
         {
           "id": "case-1",
           "title": "helloutidex",
-          "cover": "https://images.unsplash.com/photo-1518005020951-eccb494ad742",
+          "cover": "",
           "tagline": "Something will be here",
           "bg": "",
           "tight": true,
@@ -447,19 +447,6 @@
               "heading": "Overview",
               "body": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\n\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\n\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.",
               "tags": []
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=82",
-              "caption": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.  Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.  Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat."
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=82"
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=82"
             }
           ],
           "details": [
@@ -488,60 +475,6 @@
               "value": "Creative director"
             }
           ]
-        },
-        {
-          "id": "case-2",
-          "title": "Case study 2",
-          "cover": "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
-          "tagline": "A short line about this case study.",
-          "bg": "",
-          "tight": true,
-          "blocks": [
-            {
-              "type": "text",
-              "heading": "About this case study",
-              "body": "Tell the story in a few lines — the brief, the thinking, the result. Delete this block if you want the pictures to speak for themselves."
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=82"
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=82"
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1920&q=82"
-            }
-          ]
-        },
-        {
-          "id": "case-3",
-          "title": "Case study 3",
-          "cover": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-          "tagline": "A short line about this case study.",
-          "bg": "",
-          "tight": true,
-          "blocks": [
-            {
-              "type": "text",
-              "heading": "About this case study",
-              "body": "Tell the story in a few lines — the brief, the thinking, the result. Delete this block if you want the pictures to speak for themselves."
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=82"
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1920&q=82"
-            },
-            {
-              "type": "image",
-              "src": "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1920&q=82"
-            }
-          ]
         }
       ]
     },
@@ -549,7 +482,7 @@
       "id": "cat-editorial",
       "title": "Editorial",
       "layout": "natural",
-      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
+      "image": "",
       "intro": "Pages, spreads and documents — shown at the size they were made.",
       "bg": "",
       "tight": false,
@@ -570,17 +503,13 @@
       "id": "cat-campaign",
       "title": "Campaign ads",
       "layout": "grid2",
-      "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
+      "image": "",
       "intro": "Social media and campaign creatives.",
       "bg": "",
       "tight": false,
       "tile": false,
       "brief": "",
       "items": [
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=82"
-        },
         {
           "type": "image",
           "src": "assets/uploads/mw9rddzx-0.gif"
@@ -594,20 +523,8 @@
           "src": "assets/uploads/mw9re6cb-2.jpg"
         },
         {
-          "type": "text",
-          "heading": "ddddd",
-          "body": "",
-          "tags": []
-        },
-        {
           "type": "image",
           "src": "assets/uploads/mwafzswd-0.png"
-        },
-        {
-          "type": "text",
-          "heading": "Play",
-          "body": "dddddd ddddd",
-          "tags": []
         },
         {
           "type": "image",
@@ -623,64 +540,26 @@
       "id": "cat-logo",
       "title": "Logo folio",
       "layout": "grid3",
-      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+      "image": "",
       "intro": "A selection of marks and identities.",
       "bg": "",
       "tight": false,
       "tile": true,
       "brief": "",
-      "items": [
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=900&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=82"
-        }
-      ]
+      "items": []
     },
     {
       "id": "cat-events",
       "title": "Events branding",
       "layout": "stack",
-      "image": "https://images.unsplash.com/photo-1523726491678-bf852e717f6a",
+      "image": "",
       "intro": "Identity, signage and collateral for events.",
       "bg": "",
       "tight": true,
       "tile": false,
       "brief": "",
-      "items": [
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1920&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1920&q=82"
-        },
-        {
-          "type": "image",
-          "src": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=82"
-        }
-      ]
+      "items": []
     }
   ],
-  "updatedAt": "2026-12-05T21:50:14.368Z"
+  "updatedAt": "2026-12-05T21:52:58.913Z"
 }
