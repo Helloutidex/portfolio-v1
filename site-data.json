@@ -197,7 +197,17 @@
       "enabled": true,
       "label": "Articles",
       "heading": "Notes on design, brands and the work behind them.",
-      "items": []
+      "items": [
+        {
+          "title": "",
+          "date": "2026-12-05",
+          "tag": "",
+          "excerpt": "",
+          "body": "",
+          "cover": "",
+          "url": ""
+        }
+      ]
     },
     "resources": {
       "label": "Resources",
@@ -488,16 +498,7 @@
       "tight": false,
       "tile": false,
       "brief": "",
-      "items": [
-        {
-          "type": "image",
-          "src": "assets/uploads/mw9qbf39-0.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mw9qmbw0-4.jpg"
-        }
-      ]
+      "items": []
     },
     {
       "id": "cat-campaign",
@@ -536,5 +537,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-05T21:57:07.544Z"
+  "updatedAt": "2026-12-05T22:04:07.598Z"
 }
