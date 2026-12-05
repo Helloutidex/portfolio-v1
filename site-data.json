@@ -63,24 +63,36 @@
       "count": "01 — 05",
       "items": [
         {
-          "name": "Champtop Academy",
-          "logo": "assets/uploads/mvuv9ag0-0.png"
-        },
-        {
-          "name": "AWS Community",
+          "name": "Afkit",
           "logo": "assets/uploads/mvuv9d3s-1.png"
         },
         {
-          "name": "Ferricool Studios",
+          "name": "Daystar Power Energy",
           "logo": "assets/uploads/mvyccpny-0.svg"
         },
         {
-          "name": "Shop Soma",
-          "logo": "assets/uploads/mvuvj8cv-1.png"
+          "name": "The Guardian",
+          "logo": "assets/uploads/mxaxkvee-0.svg"
         },
         {
           "name": "Independent Collaborations",
           "logo": "assets/uploads/mvyccrmy-1.png"
+        },
+        {
+          "name": "Jobberman Nigeria",
+          "logo": "assets/uploads/mxaxl31s-1.webp"
+        },
+        {
+          "name": "Xcentrique meia",
+          "logo": "assets/uploads/mxaxl502-2.webp"
+        },
+        {
+          "name": "Black exhale",
+          "logo": "assets/uploads/mxaxl7ur-3.webp"
+        },
+        {
+          "name": "Ferricool studios",
+          "logo": "assets/uploads/mxaxladk-4.png"
         }
       ]
     },
@@ -89,11 +101,11 @@
       "heading": "",
       "stats": [
         {
-          "value": "80+",
-          "label": "Satisfied Clients."
+          "value": "87%",
+          "label": "Client Comeback Rate."
         },
         {
-          "value": "140+",
+          "value": "175+",
           "label": "Completed Projects."
         },
         {
@@ -108,7 +120,14 @@
       "tiles": "light",
       "items": []
     },
+    "globeExtra": {
+      "items": []
+    },
     "work": {
+      "caseStyle": "motto",
+      "galleryStyle": "globe",
+      "globeHint": "Drag to spin · double-tap to scatter",
+      "gallerySpeed": 1,
       "label": "utidex Gallery",
       "description": "Selected work, tap any frame to explore.",
       "noteRight": "Tap any frame to explore",
@@ -121,14 +140,14 @@
       "description": "What collaborators say about working together.",
       "items": [
         {
-          "quote": "Sam translated a vague brief into a brand system that felt inevitable — like it always should have looked that way.",
-          "name": "Client name",
-          "role": "Lagbaja"
+          "quote": "Mr. Sam (Agba Designer) has been a smooth and professional experience. He is creative, responsive, and pays good  attention to detail. Communication was clear throughout, and deliverables were timely and well executed. I look forward to working together again.",
+          "name": "Jesunbo Martins ",
+          "role": "President, ARD OAUTHC"
         },
         {
-          "quote": "Fast, sharp, and genuinely collaborative. The kind of designer who makes the whole project easier.",
-          "name": "Client name",
-          "role": "Tamedu"
+          "quote": "Sam is a dedicated Logo designer who genuinely cares about the work, pays attention to the details, and creates  visuals that help brands communicate clearly and confidently.",
+          "name": "Amara Wynn",
+          "role": "CVO, Conviction Capital"
         }
       ]
     },
@@ -156,6 +175,9 @@
     "process": {
       "label": "My process",
       "heading": "How an idea becomes the work.",
+      "page": true,
+      "linkLabel": "See my full process",
+      "pageIntro": "Every project moves through the same four stages — so you always know where we are, what comes next and why.",
       "steps": [
         {
           "title": "Ideate",
@@ -174,6 +196,12 @@
           "text": "Craft the system and polish every detail."
         }
       ]
+    },
+    "articles": {
+      "enabled": true,
+      "label": "Articles",
+      "heading": "Notes on design, brands and the work behind them.",
+      "items": []
     },
     "resources": {
       "label": "Resources",
@@ -250,6 +278,7 @@
     },
     "badge": {
       "style": "brand",
+      "spin": "scroll",
       "initials": "AS",
       "ringText": "Adedeji Sunday Samuel",
       "ringImage": "",
@@ -291,20 +320,20 @@
     "socials": [
       {
         "kind": "instagram",
-        "label": "Instagram",
+        "label": "helloutidex",
         "url": "https://www.instagram.com/helloutidex",
         "icon": ""
       },
       {
         "kind": "x",
-        "label": "X (Twitter)",
+        "label": "helloutidex",
         "url": "https://x.com/helloutidex",
         "icon": ""
       },
       {
         "kind": "linkedin",
-        "label": "LinkedIn",
-        "url": "https://www.linkedin.com/search/results/people/?keywords=Adedeji%20Samuel",
+        "label": "samadedeji",
+        "url": "https://www.linkedin.com/in/samadedeji/",
         "icon": ""
       },
       {
@@ -324,6 +353,7 @@
     "effects": {
       "particles": true,
       "ctaPuzzle": true,
+      "scrollMotion": true,
       "intro": true,
       "introStyle": "poster"
     },
@@ -339,11 +369,11 @@
       "socials": [
         {
           "label": "Instagram",
-          "url": ""
+          "url": "https://instagram.com/helloutidex"
         },
         {
           "label": "LinkedIn",
-          "url": ""
+          "url": "https://linkedin.com/in/samadedeji"
         },
         {
           "label": "Linktree",
@@ -656,5 +686,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-11T05:36:30.235Z"
+  "updatedAt": "2026-12-05T21:35:17.826Z"
 }
