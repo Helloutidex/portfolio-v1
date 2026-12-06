@@ -549,7 +549,7 @@
       "id": "cat-campaign",
       "title": "Campaign ads",
       "layout": "grid2",
-      "image": "",
+      "image": "assets/uploads/mxbnwhy6-19.gif",
       "intro": "",
       "bg": "",
       "tight": false,
@@ -604,11 +604,11 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvfx9-2.jpg"
+          "src": "assets/uploads/mxbnxmth-38.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvhrc-3.jpg"
+          "src": "assets/uploads/mxbnvfx9-2.jpg"
         },
         {
           "type": "image",
@@ -620,7 +620,7 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvpmy-6.jpg"
+          "src": "assets/uploads/mxbnvhrc-3.jpg"
         },
         {
           "type": "image",
@@ -640,11 +640,15 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvzsf-11.jpg"
+          "src": "assets/uploads/mxbny3m2-46.jpg"
         },
         {
           "type": "image",
           "src": "assets/uploads/mxbnw1dv-12.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbnxjf7-36.jpg"
         },
         {
           "type": "image",
@@ -660,19 +664,39 @@
         },
         {
           "type": "image",
+          "src": "assets/uploads/mxbnwwvj-25.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbnvzsf-11.jpg"
+        },
+        {
+          "type": "image",
           "src": "assets/uploads/mxbnwanj-16.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnwccy-17.jpg"
+          "src": "assets/uploads/mxbnx9k2-31.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnwejb-18.jpg"
+          "src": "assets/uploads/mxbnvpmy-6.jpg"
         },
         {
           "type": "image",
           "src": "assets/uploads/mxbnwhy6-19.gif"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbnyci2-50.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbnxopu-39.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbnxl1v-37.jpg"
         },
         {
           "type": "image",
@@ -696,14 +720,6 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnwwvj-25.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnwyon-26.jpg"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnx0q2-27.jpg"
         },
         {
@@ -720,14 +736,6 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnx9k2-31.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnxcdj-32.jpg"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnxedr-33.jpg"
         },
         {
@@ -740,19 +748,15 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxjf7-36.jpg"
+          "src": "assets/uploads/mxbnwyon-26.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxl1v-37.jpg"
+          "src": "assets/uploads/mxbnwccy-17.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxmth-38.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnxopu-39.jpg"
+          "src": "assets/uploads/mxbnwejb-18.jpg"
         },
         {
           "type": "image",
@@ -780,23 +784,7 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbny3m2-46.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbny5w8-47.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbny8i1-48.jpg"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnyaqx-49.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnyci2-50.jpg"
         },
         {
           "type": "image",
@@ -809,10 +797,6 @@
         {
           "type": "image",
           "src": "assets/uploads/mxbnyi6b-53.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnykhp-54.jpg"
         }
       ]
     },
@@ -858,5 +842,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-06T09:53:22.845Z"
+  "updatedAt": "2026-12-06T10:17:59.367Z"
 }
