@@ -572,11 +572,7 @@
         {
           "type": "image",
           "src": "assets/uploads/mxbmpxr5-0.jpg",
-          "captionTitle": "Creative campaign for Trashion by Plogging Club Nigeria"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbmq2ap-1.jpg"
+          "captionTitle": "Federal Palace Hotel"
         },
         {
           "type": "image",
@@ -584,11 +580,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbmq7yr-3.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbmqa3f-4.jpg"
+          "src": "assets/uploads/mxbmq2ap-1.jpg",
+          "captionTitle": "TheGuardian-Life"
         },
         {
           "type": "image",
@@ -596,11 +589,21 @@
         },
         {
           "type": "image",
+          "src": "assets/uploads/mxbmq7yr-3.jpg",
+          "captionTitle": "TheGuardian-Digital"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbmqa3f-4.jpg"
+        },
+        {
+          "type": "image",
           "src": "assets/uploads/mxbnvbih-0.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvdzz-1.jpg"
+          "src": "assets/uploads/mxbnvdzz-1.jpg",
+          "captionTitle": "Blue Square"
         },
         {
           "type": "image",
@@ -612,7 +615,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvkh1-4.jpg"
+          "src": "assets/uploads/mxbnvkh1-4.jpg",
+          "captionTitle": "TheGuardian-Life Ads"
         },
         {
           "type": "image",
@@ -632,7 +636,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvvx9-9.jpg"
+          "src": "assets/uploads/mxbnvvx9-9.jpg",
+          "captionTitle": "Marketing Girls Club"
         },
         {
           "type": "image",
@@ -644,7 +649,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnw1dv-12.jpg"
+          "src": "assets/uploads/mxbnw1dv-12.jpg",
+          "captionTitle": "NYSC Kwara Personal Project"
         },
         {
           "type": "image",
@@ -652,7 +658,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnw3d0-13.jpg"
+          "src": "assets/uploads/mxbnw3d0-13.jpg",
+          "captionTitle": "Daystar Power Energy"
         },
         {
           "type": "image",
@@ -668,7 +675,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnvzsf-11.jpg"
+          "src": "assets/uploads/mxbnvzsf-11.jpg",
+          "captionTitle": "Layerx"
         },
         {
           "type": "image",
@@ -680,7 +688,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnx9k2-31.jpg"
+          "src": "assets/uploads/mxbnx9k2-31.jpg",
+          "captionTitle": ""
         },
         {
           "type": "image",
@@ -704,7 +713,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnwn9e-20.jpg"
+          "src": "assets/uploads/mxbnwn9e-20.jpg",
+          "captionTitle": "Intron"
         },
         {
           "type": "image",
@@ -724,7 +734,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnx0q2-27.jpg"
+          "src": "assets/uploads/mxbnx0q2-27.jpg",
+          "captionTitle": "FMN Agro"
         },
         {
           "type": "image",
@@ -740,7 +751,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxedr-33.jpg"
+          "src": "assets/uploads/mxbnxedr-33.jpg",
+          "captionTitle": "Giovanna"
         },
         {
           "type": "image",
@@ -752,7 +764,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnwyon-26.jpg"
+          "src": "assets/uploads/mxbnwyon-26.jpg",
+          "captionTitle": "Lum Studios"
         },
         {
           "type": "image",
@@ -768,10 +781,6 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxusy-42.jpg"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnxzd2-44.jpg"
         },
         {
@@ -780,7 +789,8 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnyejz-51.jpg"
+          "src": "assets/uploads/mxbnyejz-51.jpg",
+          "captionTitle": "V Trader"
         },
         {
           "type": "image",
@@ -834,5 +844,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-06T10:28:04.260Z"
+  "updatedAt": "2026-12-06T10:37:32.362Z"
 }
