@@ -456,45 +456,17 @@
       "items": [
         {
           "id": "case-1",
-          "title": "helloutidex",
+          "title": "KL's Case Study",
           "cover": "",
           "tagline": "Something will be here",
           "bg": "",
           "tight": true,
-          "blocks": [
-            {
-              "type": "text",
-              "heading": "Overview",
-              "body": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\n\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.\n\nLorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.\nLorem ipsum dolor sit amet, cons ectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.",
-              "tags": []
-            }
-          ],
-          "details": [
-            {
-              "label": "Client",
-              "value": "utidex"
-            },
-            {
-              "label": "Industry",
-              "value": "Finance"
-            },
-            {
-              "label": "Country",
-              "value": "NGN"
-            },
-            {
-              "label": "Year",
-              "value": "2000"
-            },
-            {
-              "label": "Director",
-              "value": "helloutidex"
-            },
-            {
-              "label": "Project Scope",
-              "value": "Creative director"
-            }
-          ]
+          "locked": true,
+          "enc": {
+            "salt": "XPBWJJ6qUT4e4fPVVw/boQ==",
+            "iv": "V/b/3as0xNXlErRi",
+            "data": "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"
+          }
         },
         {
           "id": "case-1796546281306",
@@ -888,5 +860,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-06T12:43:43.103Z"
+  "updatedAt": "2026-12-06T12:53:08.987Z"
 }
