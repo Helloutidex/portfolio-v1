@@ -676,6 +676,10 @@
         },
         {
           "type": "image",
+          "src": "assets/uploads/mxbnyaqx-49.jpg"
+        },
+        {
+          "type": "image",
           "src": "assets/uploads/mxbnx9k2-31.jpg"
         },
         {
@@ -764,15 +768,7 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxt4h-41.jpg"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnxusy-42.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnxxgi-43.jpg"
         },
         {
           "type": "image",
@@ -781,10 +777,6 @@
         {
           "type": "image",
           "src": "assets/uploads/mxbny22t-45.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnyaqx-49.jpg"
         },
         {
           "type": "image",
@@ -842,5 +834,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-06T10:17:59.367Z"
+  "updatedAt": "2026-12-06T10:28:04.260Z"
 }
