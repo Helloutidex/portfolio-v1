@@ -495,6 +495,41 @@
               "value": "Creative director"
             }
           ]
+        },
+        {
+          "id": "case-1796546281306",
+          "title": "Case study 2",
+          "cover": "",
+          "tagline": "",
+          "bg": "",
+          "tight": true,
+          "details": [
+            {
+              "label": "Client",
+              "value": ""
+            },
+            {
+              "label": "Industry",
+              "value": ""
+            },
+            {
+              "label": "Country",
+              "value": ""
+            },
+            {
+              "label": "Year",
+              "value": ""
+            },
+            {
+              "label": "Director",
+              "value": ""
+            },
+            {
+              "label": "Project Scope",
+              "value": ""
+            }
+          ],
+          "blocks": []
         }
       ]
     },
@@ -515,7 +550,7 @@
       "title": "Campaign ads",
       "layout": "grid2",
       "image": "",
-      "intro": "Creative campaign for Trashion by Plogging Club Nigeria",
+      "intro": "",
       "bg": "",
       "tight": false,
       "tile": false,
@@ -523,7 +558,8 @@
       "items": [
         {
           "type": "image",
-          "src": "assets/uploads/mxbkn412-0.jpg"
+          "src": "assets/uploads/mxbkn412-0.jpg",
+          "captionTitle": "Creative campaign for Trashion by Plogging Club Nigeria"
         },
         {
           "type": "image",
@@ -535,7 +571,28 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbknj0w-3.jpg"
+          "src": "assets/uploads/mxbmpxr5-0.jpg",
+          "captionTitle": "Creative campaign for Trashion by Plogging Club Nigeria"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbmq2ap-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbmq4es-2.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbmq7yr-3.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbmqa3f-4.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbmqc5d-5.jpg"
         }
       ]
     },
@@ -581,5 +638,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-06T08:20:49.514Z"
+  "updatedAt": "2026-12-06T09:18:57.948Z"
 }
