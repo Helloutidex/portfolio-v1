@@ -515,12 +515,29 @@
       "title": "Campaign ads",
       "layout": "grid2",
       "image": "",
-      "intro": "Social media and campaign creatives.",
+      "intro": "Creative campaign for Trashion by Plogging Club Nigeria",
       "bg": "",
       "tight": false,
       "tile": false,
       "brief": "",
-      "items": []
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbkn412-0.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbknai0-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbknfy3-2.jpg"
+        },
+        {
+          "type": "image",
+          "src": "assets/uploads/mxbknj0w-3.jpg"
+        }
+      ]
     },
     {
       "id": "cat-logo",
@@ -564,5 +581,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-06T07:48:39.646Z"
+  "updatedAt": "2026-12-06T08:20:49.514Z"
 }
