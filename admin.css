@@ -134,7 +134,7 @@ body.admin-body.dark{--paper:#141211;--ink:#faf6ee;--muted:#9a948b;--line:#2c292
 .admin-sub{margin:26px 0 10px;font-size:15px;letter-spacing:-.01em}
 .admin-logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .admin-logo-tile{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px}
-.admin-logo-tile img,.admin-logo-tile .admin-thumb-empty{width:100%;aspect-ratio:1;object-fit:contain;background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:8px;padding:14%;box-sizing:border-box;display:grid;place-items:center}
+.admin-logo-tile img,.admin-logo-tile .admin-thumb-empty{width:100%;aspect-ratio:var(--lf-r,1);object-fit:var(--lf-fit,contain);background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:var(--lf-rad,8px);padding:var(--lf-pad,14%);box-sizing:border-box;display:grid;place-items:center}
 .admin-logo-tile input{font-size:12px;padding:6px 8px}
 .admin-logo-actions{display:flex;gap:4px}
 .admin-logo-actions button{flex:1;font-size:11px;padding:5px 4px;border:1px solid var(--line);background:none;color:inherit;border-radius:6px;cursor:pointer}
@@ -263,3 +263,9 @@ body.admin-body.dark{--paper:#141211;--ink:#faf6ee;--muted:#9a948b;--line:#2c292
 .admin-group input[type=date]{font:14px Manrope,Arial,sans-serif;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 #addArticle{background:var(--ink);color:var(--paper);border:0;font:700 13.5px Manrope,Arial,sans-serif;padding:13px;margin-bottom:12px}
 @media(max-width:700px){.admin-art-row{grid-template-columns:1fr}}
+
+/* video blocks + compression options */
+.admin-vmode{display:flex;flex-direction:column;gap:6px;margin-top:10px;font:600 12px Manrope,Arial,sans-serif}
+.admin-vmode select{font-size:13px;padding:7px 8px}
+.admin-vopts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px;font:600 12px Manrope,Arial,sans-serif}
+.admin-vopts select{font-size:13px;padding:6px 8px;margin-left:6px}

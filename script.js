@@ -73,7 +73,7 @@
       { value: '200+', label: 'Completed Projects.' },
       { value: '5yrs+', label: 'Design Experience.' },
     ]},
-    logofolio: { label: 'Logofolio', heading: 'Marks & identities I have designed.', tiles: 'light', items: [] },
+    logofolio: { label: 'Logofolio', heading: 'Marks & identities I have designed.', tiles: 'light', frameW: 160, frameH: 160, fit: 'cover', pad: 0, rad: 18, grow: 'grow', items: [] },
     globeExtra: { items: [] },   // add pictures here from admin → Work / gallery → More pictures on the globe
     work: { caseStyle: 'motto', galleryStyle: 'globe', globeHint: 'Drag to spin · double-tap to scatter', gallerySpeed: 1, label: 'Gallery / automatic', description: 'Selected work, continuously moving. Tap any frame to explore.', noteRight: 'Drag to explore · tap a picture to open it', thanks: 'Thank you for viewing.', thanksNote: 'Have a project in mind?', thanksCta: "Let's talk ↗" },
     testimonials: { label: 'Praise', description: 'What collaborators say about working together.', items: [
@@ -238,7 +238,14 @@
     if (ps) ps.innerHTML = (pr.stats || []).filter(s => s.value || s.label).map(s => `<div class="stat"><strong class="odo" aria-label="${esc(s.value)}">${odo(s.value)}</strong><i aria-hidden="true"></i><span>${esc(s.label)}</span></div>`).join('');
     // logofolio: the logos you've designed, icons only
     const lf = c.logofolio || {}, lfItems = (lf.items || []).filter(it => it.logo);
-    const lfEl = $('#logofolio'); if (lfEl) { lfEl.hidden = !lfItems.length; lfEl.classList.toggle('dark-tiles', lf.tiles === 'dark'); }
+    const lfEl = $('#logofolio'); if (lfEl) {
+      lfEl.hidden = !lfItems.length; lfEl.classList.toggle('dark-tiles', lf.tiles === 'dark'); lfEl.classList.toggle('lf-exact', lf.grow === 'exact');
+      const num = (v, d, lo, hi) => { const n = Number(v); return Math.min(hi, Math.max(lo, isFinite(n) && v !== '' && v != null ? n : d)); };
+      const fw = num(lf.frameW, 160, 60, 800), fh = num(lf.frameH, 160, 60, 800);
+      lfEl.style.setProperty('--lf-w', fw + 'px'); lfEl.style.setProperty('--lf-r', fw + ' / ' + fh);
+      lfEl.style.setProperty('--lf-pad', num(lf.pad, 0, 0, 40) + '%'); lfEl.style.setProperty('--lf-rad', num(lf.rad, 18, 0, 80) + 'px');
+      lfEl.style.setProperty('--lf-fit', ['cover', 'contain', 'fill'].includes(lf.fit) ? lf.fit : 'cover');
+    }
     set('logofolioLabel', lf.label || ''); set('logofolioHeading', lf.heading || '');
     const lg2 = $('#logoGrid'); if (lg2) lg2.innerHTML = lfItems.map(it => `<figure class="logo-tile" title="${esc(it.name || '')}"><img src="${esc(it.logo)}" alt="${esc(it.name || 'Logo')}" loading="lazy"></figure>`).join('');
     set('workLabel', c.work.label); set('workDescription', c.work.description); set('galleryNoteRight', c.work.noteRight);
@@ -999,6 +1006,21 @@
       caseDetails.hidden = !rows.length;
     }
     const caseSections = $('#caseSections'), caseMore = $('#caseMore'), caseNext = $('#caseNext'), backBtn = $('#backProject');
+    // videos: nothing downloads until it is near the screen; looping clips play only while visible
+    const calmMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const videoIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+      const v = en.target, loop = v.hasAttribute('loop');
+      if (en.isIntersecting) {
+        if (!v.getAttribute('src') && v.dataset.lazy) { v.preload = loop ? 'auto' : 'metadata'; v.src = v.dataset.lazy; }
+        if (loop && !calmMotion) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      } else if (loop && !v.paused) v.pause();
+    }), { rootMargin: '400px 0px' }) : null;
+    const wireVideos = root => (root.querySelectorAll ? root.querySelectorAll('video[data-lazy]') : []).forEach(v => {
+      if (v.dataset.wired) return; v.dataset.wired = '1';
+      if (v.hasAttribute('loop') && calmMotion) v.setAttribute('controls', '');
+      if (videoIO) videoIO.observe(v); else { v.src = v.dataset.lazy; }
+    });
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches('video[data-lazy]')) wireVideos({ querySelectorAll: () => [n] }); else wireVideos(n); } }))).observe(document.body, { childList: true, subtree: true });
     let view = null, revealObserver = null, currentImages = [];
 
     function armReveals(root){
@@ -1027,7 +1049,11 @@
         const cap = (capText || capHead) ? `<figcaption class="pcap${capText.length > 380 ? ' is-long' : ''}">${capHead ? `<strong>${esc(capHead)}</strong>` : ''}${capText ? `<span>${esc(capText)}</span>` : ''}</figcaption>` : '';
         if (b.type === 'image') { currentImages.push(b.src); return `<figure class="pimg" data-lb="${currentImages.length - 1}"><img src="${esc(b.src)}" alt="" loading="lazy" decoding="async">${cap}</figure>`; }
         if (b.type === 'pdf') return `<div class="ppdf"><iframe data-pdf="${esc(b.src)}" title="PDF document"></iframe><a class="ppdf-open" data-pdf-link="${esc(b.src)}" href="${b.src.startsWith('data:') ? '#' : esc(b.src)}" target="_blank" rel="noopener">Open PDF ↗</a>${cap}</div>`;
-        if (b.type === 'video') return `<div class="pvideo"><video src="${esc(b.src)}" controls playsinline preload="metadata"></video>${cap}</div>`;
+        if (b.type === 'video') {
+          // loads only when it scrolls near; a "loop" clip plays silently like a GIF and pauses when off screen
+          const loop = b.mode === 'loop', ratio = Number(b.w) > 0 && Number(b.h) > 0 ? ` style="aspect-ratio:${Number(b.w)} / ${Number(b.h)}"` : '';
+          return `<div class="pvideo${loop ? ' is-loop' : ''}"><video data-lazy="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''}${ratio} ${loop ? 'muted loop disablepictureinpicture' : 'controls'} playsinline preload="none"></video>${cap}</div>`;
+        }
         return `<div class="ptext reveal${String(b.body || '').length > 420 ? ' is-long' : ''}"><h3>${esc(b.heading)}</h3><p>${esc(b.body)}</p>${(b.tags && b.tags.length) ? `<div class="case-tags"><ul>${b.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>`;
       }).join('');
     }

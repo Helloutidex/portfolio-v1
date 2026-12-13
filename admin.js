@@ -118,6 +118,24 @@ try {
     });
   }
 
+  /* ---------- videos: shrink in the browser, make a poster, then store ---------- */
+  const isVideoFile = f => /^video\//.test(f.type) || /\.(mp4|m4v|mov|webm)$/i.test(f.name || '');
+  const VID_KEEP = 'ferricool-video-keep-sound', VID_Q = 'ferricool-video-quality';
+  const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB';
+  async function prepareVideo(file, say){
+    const label = file.name;
+    if (window.VideoPack && VideoPack.supported()) {
+      try {
+        const r = await VideoPack.compress(file, { keepSound: localStorage.getItem(VID_KEEP) === '1', quality: localStorage.getItem(VID_Q) || 'balanced' },
+          p => say(`Compressing "${label}"… ${Math.round(p * 100)}%`));
+        say(r.compressed ? `"${label}" compressed: ${mb(file.size)} → ${mb(r.blob.size)}.` : `"${label}" was already lean — kept as it is (${mb(file.size)}).`);
+        return { src: await readFileAsDataURL(r.blob), poster: r.poster, w: r.w, h: r.h };
+      } catch (err) { console.warn('video compression failed', err); say(`Could not compress "${label}" here (${err.message || err}) — using the original file.`); }
+    } else say('This browser cannot compress video (use Chrome, Edge or Safari 16.4+) — using the original file.');
+    let extra = {}; try { extra = await VideoPack.poster(file); } catch (e) {}
+    return { src: await readFileAsDataURL(file), poster: extra.poster || '', w: extra.w, h: extra.h };
+  }
+
   /* ============================================================
      CONTENT TAB
   ============================================================ */
@@ -157,7 +175,7 @@ try {
       { value: '200+', label: 'Completed Projects.' },
       { value: '5yrs+', label: 'Design Experience.' },
     ]},
-    logofolio: { label: 'Logofolio', heading: 'Marks & identities I have designed.', tiles: 'light', items: [] },
+    logofolio: { label: 'Logofolio', heading: 'Marks & identities I have designed.', tiles: 'light', frameW: 160, frameH: 160, fit: 'cover', pad: 0, rad: 18, grow: 'grow', items: [] },
     globeExtra: { items: [] },   // add pictures here from admin → Work / gallery → More pictures on the globe
     work: { caseStyle: 'motto', galleryStyle: 'globe', globeHint: 'Drag to spin · double-tap to scatter', gallerySpeed: 1, label: 'Gallery / automatic', description: 'Selected work, continuously moving. Tap any frame to explore.', noteRight: 'Drag to explore · tap a picture to open it', thanks: 'Thank you for viewing.', thanksNote: 'Have a project in mind?', thanksCta: "Let's talk ↗" },
     testimonials: { label: 'Praise', description: 'What collaborators say about working together.', items: [
@@ -293,7 +311,8 @@ try {
   function renderLogoList(key){
     const box = $(LOGO_LISTS[key]); if (!box) return;
     content[key] = content[key] || { items: [] }; content[key].items = content[key].items || [];
-    box.innerHTML = `<div class="admin-logo-grid">${content[key].items.map((it, i) => `
+    const lf = content.logofolio || {}, pv = key === 'logofolio' ? ` style="--lf-r:${Number(lf.frameW) || 160} / ${Number(lf.frameH) || 160};--lf-fit:${esc(lf.fit || 'cover')};--lf-pad:${Number(lf.pad) || 0}%;--lf-rad:${Number(lf.rad) || 0}px"` : '';
+    box.innerHTML = `<div class="admin-logo-grid"${pv}>${content[key].items.map((it, i) => `
       <div class="admin-logo-tile" data-list="${key}" data-index="${i}">
         ${it.logo ? `<img src="${esc(it.logo)}" alt="">` : '<span class="admin-thumb-empty">No logo yet<small>a placeholder shows</small></span>'}
         <input data-ll-field="name" value="${esc(it.name || '')}" placeholder="Name">
@@ -389,6 +408,7 @@ try {
         <label>Link<input data-ps-field="url" value="${esc(it.url)}" placeholder="https://instagram.com/…"></label><span></span>`, 'data-ps-remove')).join('');
   }
   function fillContentForm(){
+    content.logofolio = Object.assign({ frameW: 160, frameH: 160, fit: 'cover', pad: 0, rad: 18, grow: 'grow' }, content.logofolio || {});
     content.poster = content.poster || {}; content.poster.headLines = String(content.poster.head || '').split('\n');
     $$('#panel-content [data-path]').forEach(el => {
       const val = getPath(content, el.dataset.path);
@@ -410,6 +430,7 @@ try {
       else if (el.dataset.list === 'lines') val = el.value.split('\n').map(s => s.trim()).filter(Boolean);
       setPath(content, el.dataset.path, val);
       if (el.dataset.path === 'poster.headLines') content.poster.head = val.join('\n');
+      if (/^logofolio\.(frame|fit|pad|rad)/.test(el.dataset.path)) renderLogoList('logofolio');
     }
     if (el.dataset.fileText) setPath(content, el.dataset.fileText, el.value);
     const row = el.closest('.admin-mini-row'); const idx = row ? Number(row.dataset.index) : -1;
@@ -463,12 +484,12 @@ try {
     if (t.matches('[data-res-upload]') && t.files[0]) { content.resources.items[Number(t.closest('.admin-res-row').dataset.index)].image = await readImageResized(t.files[0], 900); renderResources(); return; }
     if (t.dataset.resField === 'kind') return;
     if (t.matches('[data-ll-upload]') && t.files[0]) {
-      const tile = t.closest('.admin-logo-tile'); content[tile.dataset.list].items[Number(tile.dataset.index)].logo = tile.dataset.list === 'globeExtra' ? await readImageResized(t.files[0], 1600) : await readImageResized(t.files[0], 600, true);
+      const tile = t.closest('.admin-logo-tile'); content[tile.dataset.list].items[Number(tile.dataset.index)].logo = tile.dataset.list === 'globeExtra' ? await readImageResized(t.files[0], 1600) : await readImageResized(t.files[0], tile.dataset.list === 'logofolio' ? 1400 : 600, true);
       renderLogoList(tile.dataset.list); return;
     }
     if (t.matches('[data-ll-bulk]') && t.files.length) {
       const k = t.closest('[data-list]').dataset.list, files = Array.from(t.files).sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
-      for (const f of files) content[k].items.push({ name: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '), logo: k === 'globeExtra' ? await readImageResized(f, 1600) : await readImageResized(f, 600, true) });
+      for (const f of files) content[k].items.push({ name: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '), logo: k === 'globeExtra' ? await readImageResized(f, 1600) : await readImageResized(f, k === 'logofolio' ? 1400 : 600, true) });
       renderLogoList(k); setStatus('contentStatus', `Added ${files.length} ${k === 'globeExtra' ? 'picture' : 'logo'}${files.length > 1 ? 's' : ''}. Save, then Publish.`); return;
     }
     if (t.matches('[data-file-upload]') && t.files[0]) {
@@ -742,7 +763,8 @@ try {
         <textarea data-bf="caption" placeholder="Caption text — shown under the picture">${esc(b.caption || '')}</textarea></details>`;
     if (b.type === 'image') return `<div class="admin-block"><div class="admin-block-head"><span>Image</span>${acts}</div>${media('image', 'image/*', b.src ? `<img src="${esc(b.src)}" alt="">` : '<span class="admin-thumb-empty">None</span>')}</div>`;
     if (b.type === 'pdf') return `<div class="admin-block"><div class="admin-block-head"><span>PDF</span>${acts}</div>${media('pdf', 'application/pdf,.pdf', `<span class="admin-thumb-empty">${b.src ? 'PDF' : 'None'}</span>`)}</div>`;
-    if (b.type === 'video') return `<div class="admin-block"><div class="admin-block-head"><span>Video</span>${acts}</div>${media('video', 'video/*', `<span class="admin-thumb-empty">${b.src ? 'Video' : 'None'}</span>`)}</div>`;
+    if (b.type === 'video') return `<div class="admin-block"><div class="admin-block-head"><span>Video</span>${acts}</div>${media('video', 'video/*,.mp4,.mov,.webm', b.poster ? `<img src="${esc(b.poster)}" alt="">` : b.src ? `<video src="${esc(b.src)}" muted preload="metadata" style="width:100%;border-radius:8px"></video>` : '<span class="admin-thumb-empty">None</span>')}
+      <label class="admin-vmode">Plays as <select data-bf="mode"><option value="loop"${b.mode === 'loop' ? ' selected' : ''}>Looping clip — autoplay, silent, like a GIF</option><option value="controls"${b.mode !== 'loop' ? ' selected' : ''}>Video with play button and sound</option></select></label></div>`;
     const tags = Array.isArray(b.tags) ? b.tags : (() => { try { const t = JSON.parse(b.tags || '[]'); return Array.isArray(t) ? t : []; } catch (e) { return []; } })();
     if (b.type === 'quote') return `<div class="admin-block admin-block-text admin-block-quote"><div class="admin-block-head"><span>Client quote</span>${acts}</div>
       <textarea data-bf="quote" placeholder="What the client said — shown big, lights up as you scroll">${esc(b.quote || '')}</textarea>
@@ -757,11 +779,13 @@ try {
     const n = (arr || []).filter(b => b.type === 'image').length;
     return `<p class="admin-hint">${hint}</p>
       <div class="admin-block-add">
-        <label class="admin-upload-label admin-dropzone"><b>⬆ Upload pictures</b><small>Click to choose — or drag files here. You can pick many at once (JPG, PNG, GIF, PDF).</small><input type="file" accept="image/*,application/pdf" multiple class="admin-upload-input" data-bulk-upload></label>
+        <label class="admin-upload-label admin-dropzone"><b>⬆ Upload pictures</b><small>Click to choose — or drag files here. You can pick many at once (JPG, PNG, GIF, MP4, PDF). Videos are compressed for you.</small><input type="file" accept="image/*,video/*,.mp4,.mov,.webm,application/pdf" multiple class="admin-upload-input" data-bulk-upload></label>
         <button type="button" class="admin-add-small" data-add-block="text">+ Add text (a chapter)</button>
         <button type="button" class="admin-add-small" data-add-block="quote">+ Add a client quote</button>
         <button type="button" class="admin-add-small" data-add-block="video">+ Add a video</button>
       </div>
+      <div class="admin-vopts"><label>Video quality <select data-video-quality><option value="small"${localStorage.getItem(VID_Q) === 'small' ? ' selected' : ''}>Smallest file</option><option value="balanced"${(localStorage.getItem(VID_Q) || 'balanced') === 'balanced' ? ' selected' : ''}>Balanced (recommended)</option><option value="best"${localStorage.getItem(VID_Q) === 'best' ? ' selected' : ''}>Best quality</option></select></label>
+        <label class="admin-check"><input type="checkbox" data-keep-sound ${localStorage.getItem(VID_KEEP) === '1' ? 'checked' : ''}> Keep sound (off = silent clips, smaller files)</label></div>
       ${(arr || []).length ? `<p class="admin-count">${n} picture${n === 1 ? '' : 's'}${(arr || []).length > n ? ` · ${(arr || []).length - n} other item${(arr || []).length - n === 1 ? '' : 's'}` : ''} — new uploads are added at the end</p>` : ''}
       ${(arr || []).map(b => blockHTML(b, withCover)).join('')}`;
   }
@@ -889,12 +913,16 @@ try {
     }
   });
   listEl.addEventListener('change', async e => {
+    if (e.target.matches('[data-keep-sound]')) { localStorage.setItem(VID_KEEP, e.target.checked ? '1' : '0'); return; }
+    if (e.target.matches('[data-video-quality]')) { localStorage.setItem(VID_Q, e.target.value); return; }
     const c = ctx(e.target); if (!c) return; const t = e.target;
     if (t.matches('[data-cover-text]')) { renderCategories(); return; }
     if (t.matches('[data-cover-upload]') && t.files[0]) { const u = await readImageResized(t.files[0], 1400); if (c.cs) c.cs.cover = u; else c.cat.image = u; renderCategories(); return; }
     if (t.matches('[data-b-upload]') && t.files[0]) {
-      const f = t.files[0]; c.arr[c.bi].src = f.type === 'application/pdf' ? await readFileAsDataURL(f) : /^video\//.test(f.type) ? await readFileAsDataURL(f) : await readImageResized(f, 1920);
-      if (f.type === 'application/pdf') c.arr[c.bi].type = 'pdf';
+      const f = t.files[0], blk = c.arr[c.bi];
+      if (isVideoFile(f)) { const r = await prepareVideo(f, m => setStatus('sectionsStatus', m)); Object.assign(blk, { src: r.src, poster: r.poster, w: r.w, h: r.h }); if (blk.type !== 'video') { blk.type = 'video'; blk.mode = blk.mode || 'loop'; } }
+      else blk.src = f.type === 'application/pdf' ? await readFileAsDataURL(f) : await readImageResized(f, 1920);
+      if (f.type === 'application/pdf') blk.type = 'pdf';
       renderCategories(); return;
     }
     if (t.matches('[data-bulk-upload]') && t.files.length) {
@@ -908,6 +936,7 @@ try {
           catch (err) { setStatus('sectionsStatus', 'Could not read that PDF here (it needs an internet connection the first time): ' + (err.message || err)); target.push({ type: 'pdf', src: await readFileAsDataURL(f) }); }
         }
         else if (f.type === 'application/pdf') target.push({ type: 'pdf', src: await readFileAsDataURL(f) });
+        else if (isVideoFile(f)) { const r = await prepareVideo(f, m => setStatus('sectionsStatus', m)); target.push({ type: 'video', src: r.src, poster: r.poster, w: r.w, h: r.h, mode: 'loop', caption: '' }); }
         else target.push({ type: 'image', src: await readImageResized(f, 1920) });
       }
       setStatus('sectionsStatus', `Added ${files.length}. Reorder with the ↑ ↓ buttons, then Publish.`); renderCategories(); return;

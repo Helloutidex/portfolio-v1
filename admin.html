@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap">
 <link rel="stylesheet" href="style.css?v=20261119g">
-<link rel="stylesheet" href="admin.css?v=20261119g">
+<link rel="stylesheet" href="admin.css?v=20261120a">
 </head>
 <body class="admin-body">
 <section class="lock-screen" id="lockScreen">
@@ -153,6 +153,19 @@
         <label>Heading<input data-path="logofolio.heading"></label>
       </div>
       <label>Tile colour<select data-path="logofolio.tiles"><option value="light">Light tiles (for dark / colour logos)</option><option value="dark">Dark tiles (for white logos)</option></select></label>
+      <p class="admin-hint"><b>Frame</b> — every logo or picture you add fills a frame of this shape. Width is the smallest a frame gets; the shape (width ÷ height) is always kept.</p>
+      <div class="admin-row2">
+        <label>Frame width (px)<input type="number" min="60" max="800" step="10" data-path="logofolio.frameW" placeholder="160"></label>
+        <label>Frame height (px)<input type="number" min="60" max="800" step="10" data-path="logofolio.frameH" placeholder="160"></label>
+      </div>
+      <div class="admin-row2">
+        <label>Picture inside the frame<select data-path="logofolio.fit"><option value="cover">Fill the whole frame (trims edges if the shape differs)</option><option value="contain">Show the whole picture (may leave space)</option><option value="fill">Stretch to the frame</option></select></label>
+        <label>Space around the picture (%)<input type="number" min="0" max="40" step="1" data-path="logofolio.pad" placeholder="0"></label>
+      </div>
+      <div class="admin-row2">
+        <label>Corner roundness (px)<input type="number" min="0" max="80" step="1" data-path="logofolio.rad" placeholder="18"></label>
+        <label>Frames in a row<select data-path="logofolio.grow"><option value="grow">Grow to fill the row evenly</option><option value="exact">Keep the exact size above</option></select></label>
+      </div>
       <div id="logofolioEditor"></div>
     </div>
 
@@ -456,5 +469,6 @@
 </div>
 
 <script src="admin-ui.js?v=2" defer></script>
-<script src="admin.js?v=20261119g" defer></script>
+<script src="admin-video.js?v=1" defer></script>
+<script src="admin.js?v=20261120a" defer></script>
 </body></html>
