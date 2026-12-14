@@ -800,7 +800,7 @@ try {
   const bgField = o => `<label class="admin-check"><input type="checkbox" data-bgon ${o.bg ? 'checked' : ''}> Custom page background (light colours are skipped on the dark theme) <input type="color" data-bgcolor value="${o.bg || '#faf6ee'}" ${o.bg ? '' : 'disabled'}></label>`;
   const coverField = (src, label) => `<label>${label}
       <div class="admin-image-field">${src ? `<img src="${esc(src)}" alt="">` : '<span class="admin-thumb-empty">None</span>'}<input type="text" data-cover-text value="${isData(src) ? '' : esc(src || '')}" placeholder="${isData(src) ? 'Uploaded picture' : 'Picture URL, or upload'}">
-        <input type="file" accept="image/*" class="admin-upload-input" data-cover-upload><button type="button" class="admin-upload-btn" data-cover-btn>Upload</button></div></label>`;
+        <input type="file" accept="image/*,video/*,.mp4,.mov,.webm" class="admin-upload-input" data-cover-upload><button type="button" class="admin-upload-btn" data-cover-btn>Upload</button></div></label>`;
   const rowHead = (n, thumb, title, locked, extra) => `<header class="admin-project-head"><span class="admin-project-num">${pad2(n)}</span>
       ${thumb ? `<img class="admin-project-thumb" src="${esc(thumb)}" alt="">` : '<span class="admin-thumb-empty">No cover</span>'}
       <strong data-title-label>${esc(title || 'Untitled')}${locked ? ' 🔒' : ''}</strong>
@@ -917,7 +917,10 @@ try {
     if (e.target.matches('[data-video-quality]')) { localStorage.setItem(VID_Q, e.target.value); return; }
     const c = ctx(e.target); if (!c) return; const t = e.target;
     if (t.matches('[data-cover-text]')) { renderCategories(); return; }
-    if (t.matches('[data-cover-upload]') && t.files[0]) { const u = await readImageResized(t.files[0], 1400); if (c.cs) c.cs.cover = u; else c.cat.image = u; renderCategories(); return; }
+    if (t.matches('[data-cover-upload]') && t.files[0]) { const f0 = t.files[0]; let u = '';
+      if (isVideoFile(f0)) { try { u = (await VideoPack.poster(f0)).poster || ''; } catch (err) { u = ''; } if (!u) { alert('Could not take a picture from that video. Choose a JPG or PNG for the cover instead.'); return; } }   // a cover is a still: use the video's frame
+      else u = await readImageResized(f0, 1400);
+      if (c.cs) c.cs.cover = u; else c.cat.image = u; renderCategories(); return; }
     if (t.matches('[data-b-upload]') && t.files[0]) {
       const f = t.files[0], blk = c.arr[c.bi];
       if (isVideoFile(f)) { const r = await prepareVideo(f, m => setStatus('sectionsStatus', m)); Object.assign(blk, { src: r.src, poster: r.poster, w: r.w, h: r.h }); if (blk.type !== 'video') { blk.type = 'video'; blk.mode = blk.mode || 'loop'; } }
