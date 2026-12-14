@@ -478,16 +478,17 @@
         {
           "id": "case-1796673809218",
           "title": "Aimford Case Study",
-          "cover": "assets/uploads/mxmvyxgx-0.jpg",
+          "cover": "assets/uploads/mxmxpbfd-0.jpg",
           "tagline": "",
           "bg": "",
           "tight": false,
           "locked": true,
           "lockNote": "Enter the password to view it.",
+          "coverVideo": "assets/uploads/mxmxpdhk-1.mp4",
           "enc": {
-            "salt": "5WBrLBrm2EOvKI3O0pjI6A==",
-            "iv": "qL3GRRea6G+F3wFe",
-            "data": "M92nH1GpJEh3XSbo97K08B5CaDy7bRz/MhSnvYlybX54d7fz9XsYulmnXIsZe/dBJHm2MNo2lpPAJPh4c6MOftZy26yTqKLeBLYxdzBiTJ+/qqK/V8Hj7KIve1mCNnSKdHnrhHOcysGYElueDIcqLBowRWqo9dJrR9Eza5hn3Dbbk62/rqJUG9pby1/0KPHm4TIU7ShaU9ONFKJYcqogyXZsbVl2SBrpZUiKbw+IumnWoFvZYus="
+            "salt": "hEjKCxSmDIPHT7QByJFzbw==",
+            "iv": "xWbvW3y1u/3dj14r",
+            "data": "Qq3UMDZUaCM0FO1iL7jINeQLuPzEK6Ayg00T8hmxbTb3RVXUnE0xcA/aeQpA5PmZn3tID1Yh4HcA6B/f3D+HmgT4rsCAJZxHn6I87IJa0CFTLduHjT/ACCJ1+uCIwFeksZ8yrilC6LJRY+rFmrSlWQzWGoVsKHuN53+JXXaqgNq+raQ/jP/Nn920J9FyoKeC7G6fCcuXE+P7olYubcSoJcEsyFboYE2jfPyTxz8K7UYYsiPNx18="
           }
         }
       ]
@@ -933,5 +934,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-14T07:10:09.940Z"
+  "updatedAt": "2026-12-14T07:11:38.312Z"
 }
