@@ -1994,6 +1994,7 @@ body:not(.dark) .og-card{filter:brightness(calc(.62 + .38 * var(--d,1))) saturat
 @media(prefers-reduced-motion:reduce){.proc-text{opacity:1;transform:none}.proc-frame{clip-path:none}.proc-frame img{transform:none}}
 /* ===== Case study v2 (after wearemotto.com/portfolio): moving wordmark, / labels, client quotes ===== */
 .is-motto .ptitle{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;margin:0}
+.has-marquee .ptitle{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;margin:0}
 .m-marquee{overflow:hidden;padding-top:clamp(40px,7vw,96px)}
 .m-kicker{margin:0 var(--edge) clamp(10px,1.6vw,22px);font:600 12px Manrope,Arial,sans-serif;letter-spacing:.04em;color:var(--muted)}
 .m-track{display:flex;width:max-content;align-items:center;will-change:transform}

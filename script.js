@@ -1235,11 +1235,28 @@
       if (act === 'view') { const st = $('#bookStage'), sp = $('#bookSpreads'), showAll = sp.hidden; sp.hidden = !showAll; st.hidden = showAll; b.textContent = showAll ? 'Book view' : 'All pages'; $$('[data-book="prev"],[data-book="next"],#bookCount,[data-book="sound"],.pbook-sep').forEach(x => x.hidden = showAll); }
     });
 
+    // a section's own heading runs across the page like a case study's name does (and the previous page's one is always cleared)
+    let secMq = 0;
+    function startSectionMarquee(){
+      cancelAnimationFrame(secMq);
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const tick = () => {
+        const mq = $('#mMarquee .m-track', modalBody);
+        if (!mq || !modal.classList.contains('open') || modalBody.classList.contains('is-motto')) return;   // case studies animate theirs elsewhere
+        const half = mq.scrollWidth / 2;
+        if (!reduce && half > 0) mq.style.transform = `translate3d(${(-((modalBody.scrollTop * .6 + performance.now() / 1000 * 40) % half)).toFixed(1)}px,0,0)`;
+        secMq = requestAnimationFrame(tick);
+      };
+      secMq = requestAnimationFrame(tick);
+    }
     function renderCategory(ci){
       destroyBook();
       const cat = CATEGORIES[ci]; view = { t: 'cat', ci }; currentImages = []; modalBody.classList.remove('is-motto');
       applyPageBg(cat.bg); backBtn.hidden = true;
       mmeta.textContent = `${pad2(ci + 1)} / ${cat.title}`; caseTitle.textContent = cat.title;
+      { const stale = $('#mMarquee', modalBody); if (stale) stale.remove();        // never keep the last case study's name on screen
+        const anim = (C.work || {}).caseStyle !== 'classic'; modalBody.classList.toggle('has-marquee', anim);
+        if (anim) { caseTitle.insertAdjacentHTML('beforebegin', `<div class="m-marquee" id="mMarquee" aria-hidden="true"><p class="m-kicker">(Section)</p><div class="m-track">${`<span>${esc(cat.title)}</span><i aria-hidden="true">●</i>`.repeat(8)}</div></div>`); startSectionMarquee(); } }
       if (cat.intro) { caseTagline.textContent = cat.intro; caseTagline.hidden = false; } else caseTagline.hidden = true;
       renderDetails(null);
       const items = cat.items || [];
@@ -1296,6 +1313,7 @@
       caseSections.innerHTML = blocksHTML(cs.blocks);
       }
       }
+      modalBody.classList.remove('has-marquee');
       modalBody.classList.toggle('is-motto', cat.layout !== 'books' && (C.work || {}).caseStyle !== 'classic');
       { // Motto-style hero: the project name runs across the page as a big moving wordmark
         const old = $('#mMarquee', modalBody); if (old) old.remove();
