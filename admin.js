@@ -787,8 +787,12 @@ try {
       <div class="admin-vopts"><label>Video quality <select data-video-quality><option value="small"${localStorage.getItem(VID_Q) === 'small' ? ' selected' : ''}>Smallest file</option><option value="balanced"${(localStorage.getItem(VID_Q) || 'balanced') === 'balanced' ? ' selected' : ''}>Balanced (recommended)</option><option value="best"${localStorage.getItem(VID_Q) === 'best' ? ' selected' : ''}>Best quality</option></select></label>
         <label class="admin-check"><input type="checkbox" data-keep-sound ${localStorage.getItem(VID_KEEP) === '1' ? 'checked' : ''}> Keep sound (off = silent clips, smaller files)</label></div>
       ${(arr || []).length ? `<p class="admin-count">${n} picture${n === 1 ? '' : 's'}${(arr || []).length > n ? ` · ${(arr || []).length - n} other item${(arr || []).length - n === 1 ? '' : 's'}` : ''} — new uploads are added at the end</p>` : ''}
+      ${(arr || []).length > 1 ? `<div class="admin-reorder"><p class="admin-hint"><b>Drag to reorder</b> — pick up any item and drop it where you want it. The numbers are its place on the page. (↑ ↓ on each item below also work.)</p><div class="admin-rgrid">${arr.map((b, i) => `<div class="admin-rthumb" draggable="true" data-ri="${i}" title="Drag me">${rthumb(b)}<i>${i + 1}</i></div>`).join('')}</div></div>` : ''}
       ${(arr || []).map(b => blockHTML(b, withCover)).join('')}`;
   }
+  const rthumb = b => b.type === 'image' && b.src ? `<img src="${esc(b.src)}" alt="" draggable="false">`
+    : b.type === 'video' ? (b.poster ? `<img src="${esc(b.poster)}" alt="" draggable="false"><b>▶</b>` : '<span>▶ Video</span>')
+    : b.type === 'text' ? `<span>Aa ${esc(String(b.heading || '').slice(0, 24))}</span>` : b.type === 'quote' ? '<span>“ ”</span>' : b.type === 'pdf' ? '<span>PDF</span>' : '<span>Item</span>';
   function lockBox(o, label){
     return `<div class="admin-lock-panel">
       <label class="admin-check"><input type="checkbox" data-lock-toggle ${o.locked ? 'checked' : ''}> 🔒 Lock ${label} — it stays visible but opens on its own page that asks for a password</label>
@@ -946,6 +950,28 @@ try {
     }
     if (t.dataset.bf === 'src') renderCategories();
   });
+  // drag-to-reorder: the numbered strip above each list of pictures
+  let dragFrom = null;
+  const clearDrag = () => listEl.querySelectorAll('.is-drag,.is-over').forEach(x => x.classList.remove('is-drag', 'is-over'));
+  listEl.addEventListener('dragstart', e => {
+    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th) return;
+    dragFrom = { i: Number(th.dataset.ri), arr: ctx(th).arr };
+    e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(dragFrom.i)); } catch (err) {}
+    th.classList.add('is-drag');
+  });
+  listEl.addEventListener('dragover', e => {
+    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th || !dragFrom) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    listEl.querySelectorAll('.is-over').forEach(x => { if (x !== th) x.classList.remove('is-over'); }); th.classList.add('is-over');
+  });
+  listEl.addEventListener('drop', e => {
+    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th || !dragFrom) return;
+    e.preventDefault(); const c = ctx(th), to = Number(th.dataset.ri), from = dragFrom; dragFrom = null; clearDrag();
+    if (c.arr !== from.arr || to === from.i) return;
+    const [moved] = c.arr.splice(from.i, 1); c.arr.splice(to, 0, moved); renderCategories();
+  });
+  listEl.addEventListener('dragend', () => { dragFrom = null; clearDrag(); });
+
   listEl.addEventListener('click', async e => {
     const t = e.target, c = ctx(t); if (!c) return; let m;
     if (t.closest('[data-cat-toggle]')) { openCat = openCat === c.ci ? -1 : c.ci; openCase = -1; renderCategories(); return; }
