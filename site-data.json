@@ -485,9 +485,9 @@
           "locked": true,
           "lockNote": "Enter the password to view it.",
           "enc": {
-            "salt": "DK77rCtXFBSReCOHdqksXg==",
-            "iv": "Wvr/KKx8NVa1zajE",
-            "data": "kbm3UWRCWxvK896wKHBTajpvYSJkuBynWN9zLNCUEKEES4rXOksZXrnCOyMG8zsuaWAQ6dd4/CXYyv6EVISbzDK6hnuf1h8fvPDaps93vq6vZf7jIKxAynR2uulwB0jmEew+hfUkeBhCvO5GcU9TvXK3pcmo7DWCQrpJMe0dG18HG0UWMN8pVKS4qVBE1hdz7pfS9Bu0UBji4oIkOmdINNJU2T0KHjs/jziNIfbUKDeLDpoXHZ/WEuYe"
+            "salt": "pvTzb0eH5C30Ks6o1AhCMg==",
+            "iv": "Gob9SoIL+A+XE/3Y",
+            "data": "Xbe4t4sP1P81ufXBHxSDEejqpN8jwFk+eQ9uHn9XaX3TkTB1qmE+wi2rZ0CRRdcWvPPp/YElPKKN7rg5s7agRNd+V4HKj+1HP7w3aK5s/JLWMsYOQtQ+yAyfZR5ne7ipczHXhVgYiIxmrcbWrslWthMdtimllKCHUR+/AqnRrD4mjnRDPIG3CV9pB2Kv2dnVsS0YmkorUQLvtWV1A+ne7mi35TPwMYKjRZLCXuRS4GAk/QeLm8tl92Jl"
           }
         }
       ]
@@ -716,10 +716,6 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnwhy6-19.gif"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnyci2-50.jpg"
         },
         {
@@ -894,5 +890,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-14T07:49:04.873Z"
+  "updatedAt": "2026-12-14T07:52:13.562Z"
 }
