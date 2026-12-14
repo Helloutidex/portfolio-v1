@@ -754,7 +754,7 @@ try {
     return out;
   }
   function blockHTML(b, withCover){
-    const acts = `<div class="admin-block-actions">${withCover && b.type === 'image' ? '<button type="button" data-set-cover>Use as cover</button>' : ''}<button type="button" data-b-move="-1" title="Move up">↑</button><button type="button" data-b-move="1" title="Move down">↓</button><button type="button" data-b-remove>Remove</button></div>`;
+    const acts = `<div class="admin-block-actions">${withCover && (b.type === 'image' || (b.type === 'video' && b.poster)) ? '<button type="button" data-set-cover>Use as cover</button>' : ''}<button type="button" data-b-move="-1" title="Move up">↑</button><button type="button" data-b-move="1" title="Move down">↓</button><button type="button" data-b-remove>Remove</button></div>`;
     const media = (kind, accept, thumb) => `<div class="admin-image-field">${thumb}
         <input type="text" data-bf="src" value="${isData(b.src) ? '' : esc(b.src || '')}" placeholder="${isData(b.src) ? 'New upload — goes online when you publish' : 'URL or path'}">
         <input type="file" accept="${accept}" class="admin-upload-input" data-b-upload><button type="button" class="admin-upload-btn" data-b-upload-btn>${b.src ? 'Replace' : 'Upload'}</button></div>
@@ -970,7 +970,7 @@ try {
     }
     if (t.closest('[data-cover-btn]')) { t.closest('label').querySelector('[data-cover-upload]').click(); return; }
     if (t.closest('[data-b-upload-btn]')) { t.closest('.admin-block').querySelector('[data-b-upload]').click(); return; }
-    if (t.closest('[data-set-cover]')) { const src = c.arr[c.bi].src; if (c.cs) c.cs.cover = src; else c.cat.image = src; renderCategories(); return; }
+    if (t.closest('[data-set-cover]')) { const bl = c.arr[c.bi], src = bl.type === 'video' ? bl.poster : bl.src; if (!src) return; if (c.cs) c.cs.cover = src; else c.cat.image = src; renderCategories(); return; }
     if ((m = t.closest('[data-b-move]'))) { const j = c.bi + Number(m.dataset.bMove); if (j >= 0 && j < c.arr.length) { [c.arr[c.bi], c.arr[j]] = [c.arr[j], c.arr[c.bi]]; renderCategories(); } return; }
     if (t.closest('.admin-block') && t.closest('[data-b-remove]')) { c.arr.splice(c.bi, 1); renderCategories(); return; }
     if ((m = t.closest('[data-add-block]'))) {
