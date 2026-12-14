@@ -485,9 +485,9 @@
           "locked": true,
           "lockNote": "Enter the password to view it.",
           "enc": {
-            "salt": "RZYQtThNnNUYK5JU1ux7Zg==",
-            "iv": "3qDoU3pE7R1y03eV",
-            "data": "skTGz4znVwpAShmFOH0E6s4DG5zlkWsg9MqbN9cgs5lAO/87GQyv8yXvpNL/cYyU+mekCrJqLDzRSjHGaX5E9r5RdV8YiMlbXBvu8eVErTZPjxWTkXxnoVT8MTAmVu4tLEDOuHhNVLmtVXFfuKFaBj3fTbjz1X7OxEYpQh4GBFEDc+C23Ojwn110+PfSjzP8E6q3NU2/1InSJ3qa9KvSeDDyQQoU7RpZoV4F4m+zDH6KMV2QfuQ="
+            "salt": "5WBrLBrm2EOvKI3O0pjI6A==",
+            "iv": "qL3GRRea6G+F3wFe",
+            "data": "M92nH1GpJEh3XSbo97K08B5CaDy7bRz/MhSnvYlybX54d7fz9XsYulmnXIsZe/dBJHm2MNo2lpPAJPh4c6MOftZy26yTqKLeBLYxdzBiTJ+/qqK/V8Hj7KIve1mCNnSKdHnrhHOcysGYElueDIcqLBowRWqo9dJrR9Eza5hn3Dbbk62/rqJUG9pby1/0KPHm4TIU7ShaU9ONFKJYcqogyXZsbVl2SBrpZUiKbw+IumnWoFvZYus="
           }
         }
       ]
@@ -591,16 +591,15 @@
       "items": [
         {
           "type": "image",
-          "src": "assets/uploads/mxbkn412-0.jpg",
-          "captionTitle": "Creative campaign for Trashion by Plogging Club Nigeria"
+          "src": "assets/uploads/mxmw3far-1.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbknai0-1.jpg"
+          "src": "assets/uploads/mxmw3hi5-2.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbknfy3-2.jpg"
+          "src": "assets/uploads/mxmw3cp0-0.jpg"
         },
         {
           "type": "image",
@@ -835,15 +834,16 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxmw3cp0-0.jpg"
+          "src": "assets/uploads/mxbkn412-0.jpg",
+          "captionTitle": "Creative campaign for Trashion by Plogging Club Nigeria"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxmw3far-1.jpg"
+          "src": "assets/uploads/mxbknfy3-2.jpg"
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxmw3hi5-2.jpg"
+          "src": "assets/uploads/mxbknai0-1.jpg"
         }
       ]
     },
@@ -933,5 +933,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-14T06:26:36.524Z"
+  "updatedAt": "2026-12-14T07:10:09.940Z"
 }
