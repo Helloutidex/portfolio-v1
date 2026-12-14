@@ -111,6 +111,12 @@
       ]
     },
     "logofolio": {
+      "frameW": 160,
+      "frameH": 160,
+      "fit": "cover",
+      "pad": 0,
+      "rad": 18,
+      "grow": "grow",
       "label": "Logofolio",
       "heading": "Marks & identities I have designed.",
       "tiles": "light",
@@ -472,17 +478,21 @@
         {
           "id": "case-1796673809218",
           "title": "Aimford Case Study",
-          "cover": "assets/uploads/mxdpjnmm-0.gif",
+          "cover": "assets/uploads/mxmvddyy-0.mp4",
           "tagline": "",
           "bg": "",
-          "tight": true,
-          "locked": true,
-          "lockNote": "Enter the password to view it.",
-          "enc": {
-            "salt": "s6o6/5gD/KM4TDovwBqx6g==",
-            "iv": "OftFKiPH0MH5xr5W",
-            "data": "KinnSUF9iSInFoDMEOMRiZ+yrGmV2+CRObjIPJXqXO3y79EMitgqXMiSfYZbBYfzi/R6F4qUOezXnwAl9cfBjxag8/OR+VA1CYE5e7wKRgX+tzM4WkBKwCjiOxI7Xsx2s1BNl9BETMxSftH11z4CDG9aQT86JYi4bCYjvaJxEsoJ/YbgRxw1WuKZH3PRx1MPcqCToUxrC3pdTQGvfGx24Luw3t9F3wRN+SV53PH/BBb+45H8mioZrHXclYP2CkXtd/Bso4lkiBsH/SEcF3JRfVgIzRevrD465r1P61I4FfKyVXe+C6EE"
-          }
+          "tight": false,
+          "blocks": [
+            {
+              "type": "video",
+              "src": "assets/uploads/mxmvdjyc-1.mp4",
+              "poster": "assets/uploads/mxmvdmfv-2.jpg",
+              "w": 1080,
+              "h": 1350,
+              "mode": "loop",
+              "caption": ""
+            }
+          ]
         }
       ]
     },
@@ -563,12 +573,12 @@
           "bg": "",
           "tight": true,
           "locked": true,
-          "lockNote": "Enter the password to view it.",
           "enc": {
             "salt": "fkC3vd+iMmmdGgeuXCnu/g==",
             "iv": "M813Xx1uJ9eDRgi7",
             "data": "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"
-          }
+          },
+          "lockNote": "Enter the password to view it."
         }
       ]
     },
@@ -915,5 +925,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-07T20:13:21.271Z"
+  "updatedAt": "2026-12-14T06:06:28.493Z"
 }
