@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap">
 <link rel="stylesheet" href="style.css?v=20261119g">
-<link rel="stylesheet" href="admin.css?v=20261120b">
+<link rel="stylesheet" href="admin.css?v=20261120c">
 </head>
 <body class="admin-body">
 <section class="lock-screen" id="lockScreen">
@@ -423,6 +423,9 @@
       <button class="modal-nav" id="resetSections" type="button">Reset to starter sections</button>
     </div>
     <p class="admin-status" id="sectionsStatus" aria-live="polite"></p>
+    <details class="admin-links"><summary>🔗 Links to share <small>(each section and case study has its own link — all stay inside this portfolio)</small></summary>
+      <p class="admin-hint">Send these to anyone: the link opens that page directly. They only work once you have published. A locked case study still asks for its password.</p>
+      <div id="linksList"></div></details>
   </section>
 
   <!-- ===== PUBLISH TAB ===== -->
@@ -470,5 +473,5 @@
 
 <script src="admin-ui.js?v=2" defer></script>
 <script src="admin-video.js?v=1" defer></script>
-<script src="admin.js?v=20261120d" defer></script>
+<script src="admin.js?v=20261120e" defer></script>
 </body></html>

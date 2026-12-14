@@ -787,7 +787,7 @@ try {
       <div class="admin-vopts"><label>Video quality <select data-video-quality><option value="small"${localStorage.getItem(VID_Q) === 'small' ? ' selected' : ''}>Smallest file</option><option value="balanced"${(localStorage.getItem(VID_Q) || 'balanced') === 'balanced' ? ' selected' : ''}>Balanced (recommended)</option><option value="best"${localStorage.getItem(VID_Q) === 'best' ? ' selected' : ''}>Best quality</option></select></label>
         <label class="admin-check"><input type="checkbox" data-keep-sound ${localStorage.getItem(VID_KEEP) === '1' ? 'checked' : ''}> Keep sound (off = silent clips, smaller files)</label></div>
       ${(arr || []).length ? `<p class="admin-count">${n} picture${n === 1 ? '' : 's'}${(arr || []).length > n ? ` · ${(arr || []).length - n} other item${(arr || []).length - n === 1 ? '' : 's'}` : ''} — new uploads are added at the end</p>` : ''}
-      ${(arr || []).length > 1 ? `<div class="admin-reorder"><p class="admin-hint"><b>Drag to reorder</b> — pick up any item and drop it where you want it. The numbers are its place on the page. (↑ ↓ on each item below also work.)</p><div class="admin-rgrid">${arr.map((b, i) => `<div class="admin-rthumb" draggable="true" data-ri="${i}" title="Drag me">${rthumb(b)}<i>${i + 1}</i></div>`).join('')}</div></div>` : ''}
+      ${(arr || []).length > 1 ? `<div class="admin-reorder"><p class="admin-hint"><b>Drag to reorder</b> — press and hold any item, then drag it where you want it. The numbers are its place on the page. (↑ ↓ on each item below also work.)</p><div class="admin-rgrid">${arr.map((b, i) => `<div class="admin-rthumb" data-ri="${i}" title="Drag me">${rthumb(b)}<i>${i + 1}</i></div>`).join('')}</div></div>` : ''}
       ${(arr || []).map(b => blockHTML(b, withCover)).join('')}`;
   }
   const rthumb = b => b.type === 'image' && b.src ? `<img src="${esc(b.src)}" alt="" draggable="false">`
@@ -832,7 +832,7 @@ try {
         <p class="admin-step">1 · Name it</p>
         <div class="admin-row2"><label>Title<input data-sf="title" value="${esc(cs.title || '')}"></label><label>One-line description (big text under the title)<input data-sf="tagline" value="${esc(cs.tagline || '')}"></label></div>
         <p class="admin-step">2 · Cover picture</p>
-        ${coverField(cs.cover, 'Shown at the top of the page and in the list — or press "Use as cover" on any picture below')}
+        ${coverField(cs.cover, 'Shown at the top of the page and in the list — or press "Use as cover" on any picture or video below')}${cs.coverVideo ? '<p class="admin-hint">▶ Motion cover is on: the top of the page plays this video on a loop (the list shows its still frame). Upload or choose a picture to switch it back to a still.</p>' : ''}
         <p class="admin-step">3 · Pictures and chapters</p>
         ${needs ? unlockBox() : blocksEditor(cs.blocks, true, 'Upload your pictures. Add text to make a numbered chapter: its heading becomes the big statement, and its tags become the list beside it (e.g. Logo, Colour, Typography). Use ↑ ↓ to order.')}
         <details class="admin-more"><summary>Project details & more options <small>(Type, Category, Year · background · lock)</small></summary>
@@ -862,7 +862,26 @@ try {
       </div>`;
     return `<article class="admin-project${open ? ' is-open' : ''}" data-ci="${i}">${rowHead(i + 1, c.image || (cases ? ((c.items || []).map(s => s.cover || firstImg(s.blocks)).find(Boolean) || '') : firstImg(c.items)), c.title, c.locked, `<button type="button" data-cat-toggle>${open ? 'Close' : 'Edit'}</button>`)}${body}</article>`;
   }
-  function renderCategories(){ listEl.innerHTML = categories.map(categoryHTML).join(''); }
+  function renderCategories(){ listEl.innerHTML = categories.map(categoryHTML).join(''); renderShareLinks(); }
+  // each section / case study gets its own link (same rules as the live site)
+  const slugify = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'page';
+  const uniqSlugs = (titles, reserved) => { const seen = new Set(reserved || []); return titles.map(t => { const b = slugify(t); let sl = b, n = 2; while (seen.has(sl)) sl = b + '-' + n++; seen.add(sl); return sl; }); };
+  function renderShareLinks(){
+    const box = $('#linksList'); if (!box) return;
+    const base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, ''), rows = [['Whole portfolio', base]], sec = uniqSlugs(categories.map(c => c.title), ['games']);
+    categories.forEach((c, ci) => {
+      rows.push([c.title || 'Section', base + '#/' + sec[ci], 0]);
+      if ((c.layout === 'cases' || c.layout === 'books') && Array.isArray(c.items)) { const cs = uniqSlugs(c.items.map(x => x.title)); c.items.forEach((x, si) => rows.push([x.title || 'Case study', base + '#/' + sec[ci] + '/' + cs[si], 1])); }
+    });
+    if (((content || {}).games || {}).enabled !== false) rows.push(['Games', base + '#/games', 0]);
+    box.innerHTML = rows.map(r => `<div class="admin-linkrow${r[2] ? ' sub' : ''}"><span>${esc(r[0])}</span><input readonly value="${esc(r[1])}"><button type="button" class="admin-upload-btn" data-copy-link>Copy</button></div>`).join('');
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest && e.target.closest('[data-copy-link]'); if (!b) return;
+    const v = b.parentElement.querySelector('input').value;
+    try { await navigator.clipboard.writeText(v); } catch (err) { const i = b.parentElement.querySelector('input'); i.select(); document.execCommand('copy'); }
+    const old = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = old; }, 1400);
+  });
   renderCategories(); showSampleBanner();
 
   // what an event happened inside: the section, maybe a case study in it, maybe a file/block in that
@@ -888,7 +907,7 @@ try {
     if (t.matches('[data-bgcolor]')) { c.owner.bg = t.value; return; }
     if (t.matches('[data-lock-toggle]')) { c.owner.locked = t.checked; if (!t.checked) { delete c.owner.password; delete c.owner.enc; } renderCategories(); return; }
     if (t.dataset.lk) { c.owner[t.dataset.lk] = t.value; return; }
-    if (t.matches('[data-cover-text]')) { if (c.cs) c.cs.cover = t.value; else c.cat.image = t.value; return; }
+    if (t.matches('[data-cover-text]')) { if (c.cs) { c.cs.cover = t.value; delete c.cs.coverVideo; } else c.cat.image = t.value; return; }
     if (t.dataset.df && c.cs) { const di = Number(t.closest('[data-di]').dataset.di); c.cs.details[di][t.dataset.df] = t.value; return; }
     if (t.dataset.sf) { c.cs[t.dataset.sf] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.sf === 'title') c.caseEl.querySelector('[data-title-label]').textContent = (t.value || 'Untitled') + (c.cs.locked ? ' 🔒' : ''); return; }
     if (t.dataset.cf === 'layout') {
@@ -922,9 +941,14 @@ try {
     const c = ctx(e.target); if (!c) return; const t = e.target;
     if (t.matches('[data-cover-text]')) { renderCategories(); return; }
     if (t.matches('[data-cover-upload]') && t.files[0]) { const f0 = t.files[0]; let u = '';
-      if (isVideoFile(f0)) { try { u = (await VideoPack.poster(f0)).poster || ''; } catch (err) { u = ''; } if (!u) { alert('Could not take a picture from that video. Choose a JPG or PNG for the cover instead.'); return; } }   // a cover is a still: use the video's frame
-      else u = await readImageResized(f0, 1400);
-      if (c.cs) c.cs.cover = u; else c.cat.image = u; renderCategories(); return; }
+      if (isVideoFile(f0)) {   // a video cover: the list shows its still frame, the case study page plays it
+        let r = null; try { r = await prepareVideo(f0, m => setStatus('sectionsStatus', m)); } catch (err) { r = null; }
+        if (!r || !r.poster) { alert('Could not read that video. Choose a JPG or PNG for the cover instead.'); return; }
+        if (c.cs) { c.cs.cover = r.poster; c.cs.coverVideo = r.src; } else c.cat.image = r.poster;
+        renderCategories(); return;
+      }
+      u = await readImageResized(f0, 1400);
+      if (c.cs) { c.cs.cover = u; delete c.cs.coverVideo; } else c.cat.image = u; renderCategories(); return; }
     if (t.matches('[data-b-upload]') && t.files[0]) {
       const f = t.files[0], blk = c.arr[c.bi];
       if (isVideoFile(f)) { const r = await prepareVideo(f, m => setStatus('sectionsStatus', m)); Object.assign(blk, { src: r.src, poster: r.poster, w: r.w, h: r.h }); if (blk.type !== 'video') { blk.type = 'video'; blk.mode = blk.mode || 'loop'; } }
@@ -950,27 +974,40 @@ try {
     }
     if (t.dataset.bf === 'src') renderCategories();
   });
-  // drag-to-reorder: the numbered strip above each list of pictures
-  let dragFrom = null;
-  const clearDrag = () => listEl.querySelectorAll('.is-drag,.is-over').forEach(x => x.classList.remove('is-drag', 'is-over'));
-  listEl.addEventListener('dragstart', e => {
-    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th) return;
-    dragFrom = { i: Number(th.dataset.ri), arr: ctx(th).arr };
-    e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(dragFrom.i)); } catch (err) {}
-    th.classList.add('is-drag');
+  // drag-to-reorder: the numbered strip above each list of pictures (mouse, pen and touch)
+  let pd = null;
+  const scrollParent = el => { for (let n = el.parentElement; n; n = n.parentElement) { const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 2) return n; } return document.scrollingElement || document.documentElement; };
+  listEl.addEventListener('pointerdown', e => {
+    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    pd = { th, i: Number(th.dataset.ri), arr: ctx(th).arr, x0: e.clientX, y0: e.clientY, on: false, over: null, ghost: null, speed: 0, raf: 0, sc: scrollParent(th), id: e.pointerId };
+    try { th.setPointerCapture(e.pointerId); } catch (err) {}
   });
-  listEl.addEventListener('dragover', e => {
-    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th || !dragFrom) return;
-    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-    listEl.querySelectorAll('.is-over').forEach(x => { if (x !== th) x.classList.remove('is-over'); }); th.classList.add('is-over');
+  listEl.addEventListener('pointermove', e => {
+    if (!pd || e.pointerId !== pd.id) return;
+    if (!pd.on) {
+      if (Math.hypot(e.clientX - pd.x0, e.clientY - pd.y0) < 6) return;
+      pd.on = true; pd.th.classList.add('is-drag');
+      const g = pd.th.cloneNode(true); g.classList.add('admin-rghost'); g.classList.remove('is-drag'); g.style.width = pd.th.offsetWidth + 'px'; document.body.appendChild(g); pd.ghost = g;
+      const step = () => { if (!pd || !pd.on) return; if (pd.speed) pd.sc.scrollBy(0, pd.speed); pd.raf = requestAnimationFrame(step); }; pd.raf = requestAnimationFrame(step);
+    }
+    e.preventDefault();
+    pd.ghost.style.transform = `translate(${e.clientX - pd.ghost.offsetWidth / 2}px,${e.clientY - pd.ghost.offsetHeight / 2}px) rotate(3deg)`;
+    const el = document.elementFromPoint(e.clientX, e.clientY), over = el && el.closest ? el.closest('.admin-rthumb') : null;
+    if (pd.over && pd.over !== over) pd.over.classList.remove('is-over');
+    pd.over = over && over !== pd.th && ctx(over).arr === pd.arr ? over : null; if (pd.over) pd.over.classList.add('is-over');
+    const box = pd.sc === document.scrollingElement || pd.sc === document.documentElement ? { top: 0, bottom: innerHeight } : pd.sc.getBoundingClientRect();
+    pd.speed = e.clientY < box.top + 70 ? -16 : e.clientY > box.bottom - 70 ? 16 : 0;      // near the edge: the page scrolls for you
   });
-  listEl.addEventListener('drop', e => {
-    const th = e.target.closest && e.target.closest('.admin-rthumb'); if (!th || !dragFrom) return;
-    e.preventDefault(); const c = ctx(th), to = Number(th.dataset.ri), from = dragFrom; dragFrom = null; clearDrag();
-    if (c.arr !== from.arr || to === from.i) return;
-    const [moved] = c.arr.splice(from.i, 1); c.arr.splice(to, 0, moved); renderCategories();
-  });
-  listEl.addEventListener('dragend', () => { dragFrom = null; clearDrag(); });
+  const endDrag = e => {
+    if (!pd || e.pointerId !== pd.id) return;
+    const d = pd; pd = null; cancelAnimationFrame(d.raf);
+    if (d.ghost) d.ghost.remove(); d.th.classList.remove('is-drag'); if (d.over) d.over.classList.remove('is-over');
+    if (e.type === 'pointerup' && d.on && d.over) {
+      const to = Number(d.over.dataset.ri);
+      if (to !== d.i) { const [moved] = d.arr.splice(d.i, 1); d.arr.splice(to, 0, moved); renderCategories(); }
+    }
+  };
+  listEl.addEventListener('pointerup', endDrag); listEl.addEventListener('pointercancel', endDrag);
 
   listEl.addEventListener('click', async e => {
     const t = e.target, c = ctx(t); if (!c) return; let m;
@@ -999,7 +1036,7 @@ try {
     }
     if (t.closest('[data-cover-btn]')) { t.closest('label').querySelector('[data-cover-upload]').click(); return; }
     if (t.closest('[data-b-upload-btn]')) { t.closest('.admin-block').querySelector('[data-b-upload]').click(); return; }
-    if (t.closest('[data-set-cover]')) { const bl = c.arr[c.bi], src = bl.type === 'video' ? bl.poster : bl.src; if (!src) return; if (c.cs) c.cs.cover = src; else c.cat.image = src; renderCategories(); return; }
+    if (t.closest('[data-set-cover]')) { const bl = c.arr[c.bi], src = bl.type === 'video' ? bl.poster : bl.src; if (!src) return; if (c.cs) { c.cs.cover = src; if (bl.type === 'video') c.cs.coverVideo = bl.src; else delete c.cs.coverVideo; } else c.cat.image = src; renderCategories(); return; }
     if ((m = t.closest('[data-b-move]'))) { const j = c.bi + Number(m.dataset.bMove); if (j >= 0 && j < c.arr.length) { [c.arr[c.bi], c.arr[j]] = [c.arr[j], c.arr[c.bi]]; renderCategories(); } return; }
     if (t.closest('.admin-block') && t.closest('[data-b-remove]')) { c.arr.splice(c.bi, 1); renderCategories(); return; }
     if ((m = t.closest('[data-add-block]'))) {

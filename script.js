@@ -476,6 +476,8 @@
 
   // break-time games: after a few quiet minutes (or when the visitor goes offline) a small game pops up.
   // game.js is fetched quietly once the page has settled, so the games still work if the connection drops.
+  // each section / case study / the games get their own shareable link, e.g. …/#/campaign-ads
+  window.__setRoute = path => { const h = path ? '#/' + path : ''; if (location.hash === h) return; try { history.pushState(null, '', h || (location.pathname + location.search)); } catch (e) {} };
   (function breakGames(){
     const g = C.games || {}; if (g.enabled === false) return;
     const list = ['quiz', 'fonts', 'odd', 'memory', 'sudoku', 'words'].filter(k => g[k] !== false); if (!list.length) return;
@@ -490,8 +492,9 @@
     const pb = $('#navPlay');
     if (pb) {
       pb.hidden = g.button === ''; const pl = $('#navPlayLabel'); if (pl && g.button) pl.textContent = g.button;
-      pb.addEventListener('click', () => { $('#sitebar')?.classList.remove('open'); load().then(() => { if (!PortfolioGames.isOpen()) PortfolioGames.open({ games: list, title: g.title, onClose: arm }); }).catch(() => {}); });
+      pb.addEventListener('click', () => { $('#sitebar')?.classList.remove('open'); window.openGames(); });
     }
+    window.openGames = () => load().then(() => { if (!PortfolioGames.isOpen()) { window.__setRoute('games'); PortfolioGames.open({ games: list, title: g.title, onClose: () => { if (location.hash === '#/games') window.__setRoute(''); arm(); } }); } }).catch(() => {});
     const arm = () => { clearTimeout(t); t = setTimeout(() => { if (document.visibilityState === 'visible') show(false); else arm(); }, wait); };
     ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, () => { if (!(window.PortfolioGames && PortfolioGames.isOpen())) arm(); }, { passive: true }));
     if (g.offline !== false) window.addEventListener('offline', () => show(true));
@@ -862,6 +865,11 @@
       window.__globeExtra = extraList;
       { const seenSrc = new Set(); pics = pics.filter(p => !seenSrc.has(p.src) && seenSrc.add(p.src)); }   // each picture once, even if it sits in two sections
       if (!pics.length) pics = list.filter(x => !x.locked).map(x => ({ id: x.id, title: x.title, src: titleCard(x.title) }));   // nothing uploaded yet: clean title cards
+      { // mix everything evenly around the sphere (every section and the logos), a fresh shuffle on each visit
+        const groups = new Map(); pics.forEach(pc => { const k = pc.id || 'extra'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(pc); });
+        const keyed = []; groups.forEach(g => { for (let i = g.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [g[i], g[j]] = [g[j], g[i]]; }
+          g.forEach((pc, k) => keyed.push([(k + Math.random() * .9) / g.length, pc])); });
+        pics = keyed.sort((a, b) => a[0] - b[0]).map(x => x[1]); }
       window.OrbitGlobe(galleryEl, pics, { hint: (C.work || {}).globeHint });
       if (cur) galleryEl.appendChild(cur);
     } else if (gStyle === 'parade' && window.PopParade) {
@@ -1235,6 +1243,11 @@
       if (act === 'view') { const st = $('#bookStage'), sp = $('#bookSpreads'), showAll = sp.hidden; sp.hidden = !showAll; st.hidden = showAll; b.textContent = showAll ? 'Book view' : 'All pages'; $$('[data-book="prev"],[data-book="next"],#bookCount,[data-book="sound"],.pbook-sep').forEach(x => x.hidden = showAll); }
     });
 
+    // slugs for the links: lower-case title, spaces → dashes, repeats get -2, -3…
+    const slugify = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'page';
+    const uniqSlugs = (titles, reserved) => { const seen = new Set(reserved || []); return titles.map(t => { const b = slugify(t); let s = b, n = 2; while (seen.has(s)) s = b + '-' + n++; seen.add(s); return s; }); };
+    const secSlugs = () => uniqSlugs(CATEGORIES.map(c => c.title), ['games']);
+    const caseSlugs = ci => uniqSlugs((Array.isArray(CATEGORIES[ci].items) ? CATEGORIES[ci].items : []).map(x => x.title));
     // a section's own heading runs across the page like a case study's name does (and the previous page's one is always cleared)
     let secMq = 0;
     function startSectionMarquee(){
@@ -1259,6 +1272,7 @@
         if (anim) { caseTitle.insertAdjacentHTML('beforebegin', `<div class="m-marquee" id="mMarquee" aria-hidden="true"><p class="m-kicker">(Section)</p><div class="m-track">${`<span>${esc(cat.title)}</span><i aria-hidden="true">●</i>`.repeat(8)}</div></div>`); startSectionMarquee(); } }
       if (cat.intro) { caseTagline.textContent = cat.intro; caseTagline.hidden = false; } else caseTagline.hidden = true;
       renderDetails(null);
+      window.__setRoute(secSlugs()[ci]);
       const items = cat.items || [];
       if (cat.layout === 'cases') {
         caseSections.className = 'pcases';
@@ -1298,6 +1312,7 @@
       mmeta.textContent = `${cat.title} / ${cs.title}`; caseTitle.textContent = cs.title;
       if (cs.tagline) { caseTagline.textContent = cs.tagline; caseTagline.hidden = false; } else caseTagline.hidden = true;
       renderDetails(cs.details);
+      window.__setRoute(secSlugs()[ci] + '/' + caseSlugs(ci)[si]);
       if (cat.layout === 'books') {
         const pages = (cs.blocks || []).filter(b => b.type === 'image' && b.src), others = (cs.blocks || []).filter(b => !(b.type === 'image' && b.src));
         caseSections.className = 'pbook-wrap';
@@ -1307,7 +1322,7 @@
       if ((C.work || {}).caseStyle !== 'classic') {
         caseSections.className = 'pblocks m-case';
         const cover = cs.cover && !/images\.unsplash\.com/.test(cs.cover) ? cs.cover : '';
-        caseSections.innerHTML = (cover ? `<div class="m-hero"><span class="m-hero-frame"><img src="${esc(cover)}" alt="" decoding="async"></span></div>` : '') + mottoBlocksHTML(cs.blocks);
+        caseSections.innerHTML = (cover ? `<div class="m-hero"><span class="m-hero-frame">${cs.coverVideo ? `<video data-lazy="${esc(cs.coverVideo)}" poster="${esc(cover)}" muted loop playsinline preload="none" disablepictureinpicture></video>` : `<img src="${esc(cover)}" alt="" decoding="async">`}</span></div>` : '') + mottoBlocksHTML(cs.blocks);
       } else {
       caseSections.className = cs.tight !== false ? 'pblocks' : 'pblocks gaps';
       caseSections.innerHTML = blocksHTML(cs.blocks);
@@ -1332,7 +1347,7 @@
       finish();
     }
     function showModal(){ modal.classList.add('open'); updateScroll(); }
-    function closeModal(){ destroyBook(); modal.classList.remove('open'); view = null; updateScroll(); }
+    function closeModal(){ destroyBook(); modal.classList.remove('open'); view = null; updateScroll(); if (/^#\//.test(location.hash) && location.hash !== '#/games') window.__setRoute(''); }
     async function openCategory(id){
       const ci = CATEGORIES.findIndex(c => c.id === id); if (ci < 0) return;
       clickSound();
@@ -1361,6 +1376,32 @@
     $('#close')?.addEventListener('click', closeModal);
     backBtn.addEventListener('click', () => { if (view && view.t === 'case') { renderCategory(view.ci); clickSound(); } });
     caseNext.addEventListener('click', e => { if (e.target.closest('#caseNextBtn')) moveView(1); });
+    // open the page a link points to (#/section, #/section/case-study, #/games); Back closes it again
+    let routing = false;
+    async function route(){
+      if (routing) return;
+      const m = location.hash.match(/^#\/([^/]+)(?:\/([^/]+))?\/?$/);
+      if (!m) { if (modal.classList.contains('open')) closeModal(); return; }
+      if (m[1] === 'games') { if (window.openGames) window.openGames(); return; }
+      const ci = secSlugs().indexOf(m[1]); if (ci < 0) return;
+      routing = true;
+      try {
+        const onCat = view && view.t === 'cat' && view.ci === ci, onCase = view && view.t === 'case' && view.ci === ci;
+        if (!m[2]) { if (!onCat) await openCategory(CATEGORIES[ci].id); }
+        else {
+          if (!onCat && !onCase) await openCategory(CATEGORIES[ci].id);
+          if (view && view.ci === ci) { const si = caseSlugs(ci).indexOf(m[2]); if (si >= 0 && !(view.t === 'case' && view.si === si)) await openCase(ci, si); }
+        }
+      } finally { routing = false; }
+    }
+    window.addEventListener('popstate', route); window.addEventListener('hashchange', route);
+    setTimeout(route, 500);
+    // "Copy link" in the page bar
+    $('#copyLink')?.addEventListener('click', async e => {
+      const b = e.currentTarget, url = location.href;
+      try { await navigator.clipboard.writeText(url); } catch (err) { const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove(); }
+      const old = b.textContent; b.textContent = 'Link copied ✓'; setTimeout(() => { b.textContent = old; }, 1600);
+    });
     caseSections.addEventListener('click', e => {
       const c = e.target.closest('.pcase, .pshelf-item'); if (c && view) { openCase(view.ci, Number(c.dataset.si)); return; }
       const f = e.target.closest('.pimg'); if (f) openLightbox(Number(f.dataset.lb));
