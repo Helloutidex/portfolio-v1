@@ -1134,7 +1134,15 @@
           el.style.setProperty('--rp', reduce ? 1 : Math.max(0, Math.min(1, (vh - y) / (vh * .45))).toFixed(3));
         });
         const hero = $('.m-hero', modalBody);
-        if (hero) { const r = hero.getBoundingClientRect(), y = r.top - top0, p = Math.max(0, Math.min(1, (vh * .9 - y) / (vh * .7))); hero.style.setProperty('--hp', reduce ? 1 : p.toFixed(4)); }
+        if (hero) {
+          // the cover opens up by itself when the page opens (about 1.3s), then drifts and zooms a little as you scroll past it
+          const r = hero.getBoundingClientRect(), y = r.top - top0, p = Math.max(0, Math.min(1, (vh * .9 - y) / (vh * .7)));
+          if (!hero._t0) hero._t0 = performance.now();
+          const k = Math.min(1, (performance.now() - hero._t0) / 1300), kin = 1 - Math.pow(1 - k, 3), off = ((y + r.height / 2) - vh / 2) / vh;
+          hero.style.setProperty('--hp', reduce ? 1 : Math.min(p, kin).toFixed(4));
+          hero.style.setProperty('--hy', reduce ? 0 : Math.max(-1.2, Math.min(1.2, off)).toFixed(3));
+          hero.style.setProperty('--hz', reduce ? 0 : Math.min(1, Math.abs(off)).toFixed(3));
+        }
       };
       mottoScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
       modalBody.addEventListener('scroll', mottoScroll, { passive: true }); run(); setTimeout(run, 60);
