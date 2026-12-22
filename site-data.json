@@ -485,9 +485,9 @@
           "locked": true,
           "lockNote": "Enter the password to view it.",
           "enc": {
-            "salt": "pvTzb0eH5C30Ks6o1AhCMg==",
-            "iv": "Gob9SoIL+A+XE/3Y",
-            "data": "Xbe4t4sP1P81ufXBHxSDEejqpN8jwFk+eQ9uHn9XaX3TkTB1qmE+wi2rZ0CRRdcWvPPp/YElPKKN7rg5s7agRNd+V4HKj+1HP7w3aK5s/JLWMsYOQtQ+yAyfZR5ne7ipczHXhVgYiIxmrcbWrslWthMdtimllKCHUR+/AqnRrD4mjnRDPIG3CV9pB2Kv2dnVsS0YmkorUQLvtWV1A+ne7mi35TPwMYKjRZLCXuRS4GAk/QeLm8tl92Jl"
+            "salt": "QzGqep++xDBOWsP9jhd33A==",
+            "iv": "GL4PkW37O0URuxLJ",
+            "data": "OWxlrGlDThiyZUy0fvK87SJLzPXc67DNl8J+5iveo+oysGnGPXIXPgw48O0aXDi7hc85WN1omOrJzQOmiiF6abgxU+BhY4nm5gBu5PbX9FFd1tayIDbGxRSEobDgpkNHvrxrknCvVPcIYWsvXb9NPhszp7WRaHyUnB/YdyK6bMCb6iEb/CWtUb9dUf0NLFZ+PDroCBrb0je2TJmOw1OxgIt6LvQxev+hKMxCCwkfq9+EAR6eMAfJcwzH"
           }
         }
       ]
@@ -599,7 +599,7 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxmw3cp0-0.jpg"
+          "src": "assets/uploads/mxybfuga-0.jpg"
         },
         {
           "type": "image",
@@ -695,10 +695,6 @@
         },
         {
           "type": "image",
-          "src": "assets/uploads/mxbnxjf7-36.jpg"
-        },
-        {
-          "type": "image",
           "src": "assets/uploads/mxbnw3d0-13.jpg",
           "captionTitle": "Daystar Power Energy"
         },
@@ -713,10 +709,6 @@
         {
           "type": "image",
           "src": "assets/uploads/mxbnvpmy-6.jpg"
-        },
-        {
-          "type": "image",
-          "src": "assets/uploads/mxbnyci2-50.jpg"
         },
         {
           "type": "image",
@@ -890,5 +882,5 @@
       "items": []
     }
   ],
-  "updatedAt": "2026-12-14T07:52:13.562Z"
+  "updatedAt": "2026-12-22T06:21:44.575Z"
 }
